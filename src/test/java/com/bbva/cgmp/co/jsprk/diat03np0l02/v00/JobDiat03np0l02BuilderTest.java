@@ -1,5 +1,7 @@
 package com.bbva.cgmp.co.jsprk.diat03np0l02.v00;
 
+import com.bbva.cgmp.co.jsprk.diat03np0l02.v00.model.Constants;
+import com.bbva.cgmp.co.jsprk.diat03np0l02.v00.model.Utils;
 import com.bbva.lrba.builder.spark.domain.SourcesList;
 import com.bbva.lrba.builder.spark.domain.TargetsList;
 import com.bbva.lrba.spark.domain.datasource.Source;
@@ -25,12 +27,17 @@ class JobDiat03np0l02BuilderTest {
         final SourcesList sourcesList = this.jobDiat03np0l02Builder.registerSources();
         assertNotNull(sourcesList);
         assertNotNull(sourcesList.getSources());
-        assertEquals(1, sourcesList.getSources().size());
+        assertEquals(2, sourcesList.getSources().size());
 
-        final Source source = sourcesList.getSources().get(0);
-        assertNotNull(source);
-        assertEquals("sourceAlias1", source.getAlias());
-        assertEquals("input1.csv", source.getPhysicalName());
+        final Source tantiaSource = sourcesList.getSources().get(0);
+        final Source dataBaseSource = sourcesList.getSources().get(1);
+        assertNotNull(tantiaSource);
+        assertEquals(Constants.TANTIA_ALIAS, tantiaSource.getAlias());
+        assertEquals(Utils.getPropertyPhysicalTantiaName(), tantiaSource.getPhysicalName());
+
+        assertNotNull(dataBaseSource);
+        assertEquals(Constants.ORACLE_ALIAS, dataBaseSource.getAlias());
+        assertEquals(Utils.getPropertyPhysicalOracleName(), dataBaseSource.getPhysicalName());
     }
 
     @Test
@@ -39,13 +46,6 @@ class JobDiat03np0l02BuilderTest {
         final TransformConfig transformConfig = this.jobDiat03np0l02Builder.registerTransform();
         assertNotNull(transformConfig);
         assertNotNull(transformConfig.getTransform());
-        //IF YOU WANT SQL TRANSFORM
-        //final TransformConfig transformConfig = this.jobDiat03np0l02Builder.registerTransform();
-        //assertNotNull(transformConfig);
-        //assertNotNull(transformConfig.getTransformSqls());
-        //IF YOU DO NOT WANT TRANSFORM
-        //final TransformConfig transformConfig = this.jobDiat03np0l02Builder.registerTransform();
-        //assertNull(transformConfig);
     }
 
     @Test
@@ -57,8 +57,8 @@ class JobDiat03np0l02BuilderTest {
 
         final Target target = targetsList.getTargets().get(0);
         assertNotNull(target);
-        assertEquals("targetAlias1", target.getAlias());
-        assertEquals("output/output.csv", target.getPhysicalName());
+        assertEquals(Constants.OUTPUT_ALIAS, target.getAlias());
+        assertEquals(Utils.getPropertyPhysicalName(), target.getPhysicalName());
     }
 
 }

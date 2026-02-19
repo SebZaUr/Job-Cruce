@@ -1,10 +1,9 @@
 package com.bbva.cgmp.co.jsprk.diat03np0l02.v00;
 
+import com.bbva.cgmp.co.jsprk.diat03np0l02.v00.model.Constants;
 import com.bbva.lrba.spark.test.LRBASparkTest;
 import com.bbva.lrba.spark.wrapper.DatasetUtils;
-import com.bbva.cgmp.co.jsprk.diat03np0l02.v00.model.RowData;
 import org.apache.spark.sql.Dataset;
-import org.apache.spark.sql.Encoders;
 import org.apache.spark.sql.Row;
 import org.apache.spark.sql.RowFactory;
 import org.apache.spark.sql.types.DataTypes;
@@ -32,33 +31,60 @@ class TransformerTest extends LRBASparkTest {
 
     @Test
     void transform_Output() {
-        StructType schema = DataTypes.createStructType(
+        StructType schemaTantia = DataTypes.createStructType(
                new StructField[]{
-                         DataTypes.createStructField("CAMPO1", DataTypes.StringType, false),
-                         DataTypes.createStructField("CAMPO2", DataTypes.StringType, false),
-                         DataTypes.createStructField("CAMPO3", DataTypes.StringType, false),
+                         DataTypes.createStructField(Constants.CUSTOMER_ID_TANTIA, DataTypes.StringType, false),
+                         DataTypes.createStructField("current_segment_id", DataTypes.StringType, false),
+                         DataTypes.createStructField("fecha", DataTypes.StringType, false),
+                         DataTypes.createStructField(Constants.MARCA_REMOTO, DataTypes.StringType, false),
                });
-        Row firstRow = RowFactory.create("0182", "000001", "John Doe");
-        Row secondRow = RowFactory.create("0182", "000002", "Mike Doe");
-        Row thirdRow = RowFactory.create("0182", "000003", "Paul Doe");
+        Row firstTantiaRow = RowFactory.create("00011347","82100","2024-06-01 00:00:00","no");
+        Row secondTantiaRow = RowFactory.create("00011349","82100","2024-06-01 00:00:00","si");
+        Row tirdTaniaRow = RowFactory.create("00011348","82100","2024-06-01 00:00:00","no");
 
-        final List<Row> listRows = Arrays.asList(firstRow, secondRow, thirdRow);
 
-        DatasetUtils<Row> datasetUtils = new DatasetUtils<>();
-        Dataset<Row> dataset = datasetUtils.createDataFrame(listRows, schema);
+        final List<Row> tantiaRows = Arrays.asList(firstTantiaRow, secondTantiaRow, tirdTaniaRow);
 
-        final Map<String, Dataset<Row>> datasetMap = this.transformer.transform(new HashMap<>(Map.of("sourceAlias1", dataset)));
+        StructType schemaOracle = DataTypes.createStructType(
+                new StructField[]{
+                        DataTypes.createStructField("RECORD_SEQUENTIAL_ID", DataTypes.StringType, false),
+                        DataTypes.createStructField(Constants.CUSTOMER_ID, DataTypes.StringType, false),
+                        DataTypes.createStructField(Constants.CUST_REMOTE_STATUS_MARK_TYPE, DataTypes.StringType, false),
+                        DataTypes.createStructField(Constants.USER_AUDIT_ID, DataTypes.StringType, false),
+                        DataTypes.createStructField(Constants.AUDIT_DATE, DataTypes.StringType, false),
+
+
+                });
+        Row firstRow = RowFactory.create("01", "00011347", "S","T048319", "2024-06-01");
+        Row secondRow = RowFactory.create("02", "00011349", "S","T048319", "2024-06-01");
+        Row thirdRow = RowFactory.create("03", "00011348", "S","T048319", "2024-06-01");
+
+        final List<Row> oracleRows = Arrays.asList(firstRow, secondRow, thirdRow);
+
+        DatasetUtils<Row> datasetUtilsTantia = new DatasetUtils<>();
+        Dataset<Row> datasetTantia = datasetUtilsTantia.createDataFrame(tantiaRows, schemaTantia);
+
+        DatasetUtils<Row> datasetUtilsOracle = new DatasetUtils<>();
+        Dataset<Row> datasetOracle = datasetUtilsOracle.createDataFrame(oracleRows , schemaOracle);
+
+        Map<String, Dataset<Row>> sourceMap = new HashMap<>();
+        sourceMap.put(Constants.TANTIA_ALIAS, datasetTantia);
+        sourceMap.put(Constants.ORACLE_ALIAS, datasetOracle);
+
+        final Map<String, Dataset<Row>> datasetMap = this.transformer.transform(sourceMap);
 
         assertNotNull(datasetMap);
         assertEquals(1, datasetMap.size());
 
-        Dataset<RowData> returnedDs = datasetMap.get("targetAlias1").as(Encoders.bean(RowData.class));
-        final List<RowData> rows = datasetToTargetData(returnedDs, RowData.class);
+        Dataset<Row> returnedDs = datasetMap.get(Constants.OUTPUT_ALIAS);
 
-        assertEquals(1, rows.size());
-        assertEquals("0182", rows.get(0).getCAMPO1());
-        assertEquals("000002", rows.get(0).getCAMPO2());
-        assertEquals("Mike Doe", rows.get(0).getCAMPO3());
+        assertEquals(3, returnedDs.count());
+
+        Row firstReturnedRow = returnedDs.collectAsList().get(1);
+        assertEquals("00011348", firstReturnedRow.getAs(Constants.CUSTOMER_ID));
+        assertEquals("N", firstReturnedRow.getAs(Constants.CUST_REMOTE_STATUS_MARK_TYPE));
+        assertEquals("T048319", firstReturnedRow.getAs(Constants.USER_AUDIT_ID));
+        assertEquals("2024-06-01 00:00:00", firstReturnedRow.getAs(Constants.AUDIT_DATE));
     }
 
 }
