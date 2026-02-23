@@ -34,7 +34,7 @@ class TransformerTest extends LRBASparkTest {
         StructType schemaTantia = DataTypes.createStructType(
                new StructField[]{
                          DataTypes.createStructField(Constants.CUSTOMER_ID_TANTIA, DataTypes.StringType, false),
-                         DataTypes.createStructField("current_segment_id", DataTypes.StringType, false),
+                         DataTypes.createStructField(Constants.CURRENT_SEGMENT_ID_TANTIA, DataTypes.StringType, false),
                          DataTypes.createStructField("fecha", DataTypes.StringType, false),
                          DataTypes.createStructField(Constants.MARCA_REMOTO, DataTypes.StringType, false),
                });
@@ -50,14 +50,15 @@ class TransformerTest extends LRBASparkTest {
                         DataTypes.createStructField("RECORD_SEQUENTIAL_ID", DataTypes.StringType, false),
                         DataTypes.createStructField(Constants.CUSTOMER_ID, DataTypes.StringType, false),
                         DataTypes.createStructField(Constants.CUST_REMOTE_STATUS_MARK_TYPE, DataTypes.StringType, false),
+                        DataTypes.createStructField(Constants.CURRENT_SEGMENT_ID, DataTypes.StringType, false),
                         DataTypes.createStructField(Constants.USER_AUDIT_ID, DataTypes.StringType, false),
                         DataTypes.createStructField(Constants.AUDIT_DATE, DataTypes.StringType, false),
 
 
                 });
-        Row firstRow = RowFactory.create("01", "00011347", "S","T048319", "2024-06-01");
-        Row secondRow = RowFactory.create("02", "00011349", "S","T048319", "2024-06-01");
-        Row thirdRow = RowFactory.create("03", "00011348", "S","T048319", "2024-06-01");
+        Row firstRow = RowFactory.create("01", "00011347","82100", "S","T048319", "2024-06-01");
+        Row secondRow = RowFactory.create("02", "00011349","82100", "S","T048319", "2024-06-01");
+        Row thirdRow = RowFactory.create("03", "00011348","82100", "S","T048319", "2024-06-01");
 
         final List<Row> oracleRows = Arrays.asList(firstRow, secondRow, thirdRow);
 
@@ -83,6 +84,7 @@ class TransformerTest extends LRBASparkTest {
         Row firstReturnedRow = returnedDs.collectAsList().get(1);
         assertEquals("00011348", firstReturnedRow.getAs(Constants.CUSTOMER_ID));
         assertEquals("N", firstReturnedRow.getAs(Constants.CUST_REMOTE_STATUS_MARK_TYPE));
+        assertEquals("82100", firstReturnedRow.getAs(Constants.CURRENT_SEGMENT_ID));
         assertEquals("T048319", firstReturnedRow.getAs(Constants.USER_AUDIT_ID));
         assertEquals("2024-06-01 00:00:00", firstReturnedRow.getAs(Constants.AUDIT_DATE));
     }

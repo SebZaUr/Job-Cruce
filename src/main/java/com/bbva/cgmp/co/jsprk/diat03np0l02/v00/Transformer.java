@@ -55,7 +55,9 @@ public class Transformer implements Transform {
                                                 .otherwise(datasetOracle.col(Constants.CUST_REMOTE_STATUS_MARK_TYPE)) // Si en tantia y oracle coinciden, se mantiene la marca de oracle
                                 )
                                 .otherwise("NO-COINCIDEN")
-                ).withColumn("USER_AUDIT_ID_AUX",
+                ).withColumn("CURRENT_SEGMENT_ID_AUX",
+                        functions.coalesce(datasetTantia.col(Constants.CURRENT_SEGMENT_ID_TANTIA), datasetOracle.col(Constants.CURRENT_SEGMENT_ID)))
+                .withColumn("USER_AUDIT_ID_AUX",
                         functions.coalesce(datasetOracle.col(Constants.USER_AUDIT_ID), functions.lit(Constants.DEFAULT_USER_AUDIT_ID)))
                 .withColumn(Constants.AUDIT_DATE_AUX,
                         functions.coalesce(datasetTantia.col("fecha"), datasetOracle.col(Constants.AUDIT_DATE)))
@@ -63,6 +65,7 @@ public class Transformer implements Transform {
                         functions.date_format(col(Constants.AUDIT_DATE_AUX),Constants.DATE_FORMAT))
                 .select(col("CUSTOMER_ID_AUX").as(Constants.CUSTOMER_ID),
                         col("MARCA_REMOTO_AUX").as(Constants.CUST_REMOTE_STATUS_MARK_TYPE),
+                        col("CURRENT_SEGMENT_ID_AUX").as(Constants.CURRENT_SEGMENT_ID),
                         col("USER_AUDIT_ID_AUX").as(Constants.USER_AUDIT_ID),
                         col(Constants.AUDIT_DATE_AUX).as(Constants.AUDIT_DATE));
 

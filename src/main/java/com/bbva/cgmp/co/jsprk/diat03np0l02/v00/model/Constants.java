@@ -2,7 +2,7 @@ package com.bbva.cgmp.co.jsprk.diat03np0l02.v00.model;
 
 public class Constants {
 
-    public static final String PROPERTY_PHYSICAL_TARGET_NAME = "PHYSICAL_NAME_OUTPUT";
+    public static final String PROPERTY_PHYSICAL_TARGET_NAME = "CROSS_PHYSICAL_NAME_OUTPUT";
     public static final String DEFAULT_PHYSICAL_TARGET_NAME = "PHYSICAL_NAME_OUTPUT";
     public static final String TANTIA_ALIAS = "tantiaAlias";
     public static final String ORACLE_ALIAS = "oracleAlias";
@@ -22,6 +22,8 @@ public class Constants {
     public static final String DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
     public static final String DEFAULT_USER_AUDIT_ID = "ZG120003";
     public static final String AUDIT_DATE_AUX = "AUDIT_DATE_AUX";
+    public static final String CURRENT_SEGMENT_ID_TANTIA = "current_segment_id";
+    public static final String CURRENT_SEGMENT_ID = "CURRENT_SEGMENT_ID";
 
 
     private Constants() {
