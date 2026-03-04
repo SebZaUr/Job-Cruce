@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JobDiat03np0l02Builder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cgmp-co-jsprk-diat03np0l02-v00</a> &gt; <a href="index.source.html" class="el_package">com.bbva.cgmp.co.jsprk.diat03np0l02.v00</a> &gt; <span class="el_source">JobDiat03np0l02Builder.java</span></div><h1>JobDiat03np0l02Builder.java</h1><pre class="source lang-java linenums">package com.bbva.cgmp.co.jsprk.diat03np0l02.v00;
+
+import com.bbva.cgmp.co.jsprk.diat03np0l02.v00.model.Constants;
+import com.bbva.cgmp.co.jsprk.diat03np0l02.v00.model.Utils;
+import com.bbva.lrba.builder.annotation.Builder;
+import com.bbva.lrba.builder.spark.RegisterSparkBuilder;
+import com.bbva.lrba.builder.spark.domain.SourcesList;
+import com.bbva.lrba.builder.spark.domain.TargetsList;
+import com.bbva.lrba.spark.domain.datasource.Source;
+import com.bbva.lrba.spark.domain.datatarget.Target;
+import com.bbva.lrba.spark.domain.transform.TransformConfig;
+
+@Builder
+<span class="fc" id="L14">public class JobDiat03np0l02Builder extends RegisterSparkBuilder {</span>
+
+    @Override
+    public SourcesList registerSources() {
+<span class="fc" id="L18">        return SourcesList.builder()</span>
+<span class="fc" id="L19">                .add(Source.File.Csv.builder()</span>
+<span class="fc" id="L20">                        .alias(Constants.TANTIA_ALIAS)</span>
+<span class="fc" id="L21">                        .serviceName(Constants.SERVICE_NAME)</span>
+<span class="fc" id="L22">                        .physicalName(Utils.getPropertyPhysicalTantiaName())</span>
+<span class="fc" id="L23">                        .header(true)</span>
+<span class="fc" id="L24">                        .delimiter(Constants.DELIMITER)</span>
+<span class="fc" id="L25">                        .build())</span>
+<span class="fc" id="L26">                .add(Source.File.Parquet.builder()</span>
+<span class="fc" id="L27">                        .alias(Constants.ORACLE_ALIAS)</span>
+<span class="fc" id="L28">                        .serviceName(Constants.SERVICE_NAME)</span>
+<span class="fc" id="L29">                        .physicalName(Utils.getPropertyPhysicalOracleName())</span>
+<span class="fc" id="L30">                        .build())</span>
+<span class="fc" id="L31">                .build();</span>
+    }
+
+    @Override
+    public TransformConfig registerTransform() {
+<span class="fc" id="L36">        return TransformConfig.TransformClass.builder().transform(new Transformer()).build();</span>
+    }
+
+    @Override
+    public TargetsList registerTargets() {
+        //EXAMPLE WITH A LOCAL TARGET FILE
+<span class="fc" id="L42">        return TargetsList.builder()</span>
+<span class="fc" id="L43">                .add(Target.File.Csv.builder()</span>
+<span class="fc" id="L44">                        .alias(Constants.OUTPUT_ALIAS)</span>
+<span class="fc" id="L45">                        .serviceName(Constants.SERVICE_NAME)</span>
+<span class="fc" id="L46">                        .physicalName(Utils.getPropertyPhysicalName())</span>
+<span class="fc" id="L47">                        .header(true)</span>
+<span class="fc" id="L48">                        .delimiter(Constants.DELIMITER)</span>
+<span class="fc" id="L49">                        .build())</span>
+<span class="fc" id="L50">                .build();</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

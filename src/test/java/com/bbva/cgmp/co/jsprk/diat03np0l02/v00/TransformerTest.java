@@ -87,6 +87,7 @@ class TransformerTest extends LRBASparkTest {
         assertEquals("82100", firstReturnedRow.getAs(Constants.CURRENT_SEGMENT_ID));
         assertEquals("T048319", firstReturnedRow.getAs(Constants.USER_AUDIT_ID));
         assertEquals("2024-06-01 00:00:00", firstReturnedRow.getAs(Constants.AUDIT_DATE));
+
     }
 
 }

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.bbva.cgmp.co.jsprk.diat03np0l02.v00.TransformerTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.844 s - in com.bbva.cgmp.co.jsprk.diat03np0l02.v00.TransformerTest
